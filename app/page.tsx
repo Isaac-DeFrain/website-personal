@@ -32,6 +32,9 @@ export default function HomePage() {
         height={200}
         priority
       />
+      <span className="description" style={{ fontStyle: "italic" }}>
+        Making complex systems correct and reliable.
+      </span>
       <NavButtons />
     </main>
   );
