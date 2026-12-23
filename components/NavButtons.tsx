@@ -21,14 +21,17 @@ const socialLinks = [
   },
 ];
 
+const navTextLinkClassName =
+  "cursor-pointer rounded border border-highlight bg-highlight px-3.5 py-1.5 text-sm font-semibold text-button-text no-underline transition-colors duration-150 hover:border-[color-mix(in_srgb,var(--color-highlight)_80%,var(--color-button-text))] hover:bg-[color-mix(in_srgb,var(--color-highlight)_80%,var(--color-button-text))] hover:text-button-text focus-visible:border-[color-mix(in_srgb,var(--color-highlight)_80%,var(--color-button-text))] focus-visible:bg-[color-mix(in_srgb,var(--color-highlight)_80%,var(--color-button-text))] focus-visible:text-button-text focus-visible:outline-none";
+
 function PrimaryLinkRow({ links }: { links: NavLink[] }) {
   return (
-    <div className="nav-buttons-row">
+    <div className="flex flex-wrap justify-center gap-3">
       {links.map(({ href, label, newTab }) => (
         <a
           key={label}
           href={href}
-          className="nav-text-link"
+          className={navTextLinkClassName}
           {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {label}
@@ -40,19 +43,19 @@ function PrimaryLinkRow({ links }: { links: NavLink[] }) {
 
 function SocialLinkRow() {
   return (
-    <div className="nav-buttons-row nav-social-row">
+    <div className="flex flex-wrap justify-center gap-4">
       {socialLinks.map(({ href, label, src }) => (
         <a
           key={label}
           href={href}
-          className="nav-social-link"
+          className="inline-flex items-center justify-center no-underline transition duration-150 hover:-translate-y-px hover:opacity-75 focus-visible:outline-none"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
           title={label}
         >
           <Image
-            className="nav-social-icon"
+            className="block size-6 dark:invert"
             src={src}
             alt=""
             width={24}
@@ -66,7 +69,7 @@ function SocialLinkRow() {
 
 export function NavButtons() {
   return (
-    <nav className="nav-buttons" aria-label="Site">
+    <nav className="flex flex-col items-center gap-3" aria-label="Site">
       <PrimaryLinkRow links={primaryLinks} />
       <SocialLinkRow />
     </nav>

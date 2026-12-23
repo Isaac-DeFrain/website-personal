@@ -32,19 +32,19 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="fixed top-4 right-4 inline-flex size-9 items-center justify-center rounded-full border border-border bg-muted p-0 text-foreground transition-colors duration-200 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       onClick={toggleTheme}
       aria-label="Toggle color theme"
       title="Toggle color theme"
     >
       <span
-        className="theme-toggle-icon theme-toggle-icon-sun"
+        className="hidden text-base leading-none dark:inline"
         aria-hidden="true"
       >
         ☀
       </span>
       <span
-        className="theme-toggle-icon theme-toggle-icon-moon"
+        className="inline text-base leading-none dark:hidden"
         aria-hidden="true"
       >
         ☾

@@ -17,22 +17,24 @@ const personJsonLd = {
 
 export default function HomePage() {
   return (
-    <main className="landing">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 p-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <ThemeToggle />
-      <h1 className="name">Isaac DeFrain</h1>
+      <h1 className="m-0 text-[1.75rem] font-semibold tracking-wide text-foreground">
+        Isaac DeFrain
+      </h1>
       <Image
-        className="profile-picture"
+        className="rounded-full border-[3px] border-highlight object-cover shadow-[0_4px_24px_var(--color-shadow)]"
         src="/profile_picture_small.jpg"
         alt="Isaac DeFrain"
         width={200}
         height={200}
         priority
       />
-      <span className="description" style={{ fontStyle: "italic" }}>
+      <span className="italic text-foreground">
         Making complex systems correct and reliable.
       </span>
       <NavButtons />
