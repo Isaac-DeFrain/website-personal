@@ -27,6 +27,11 @@
   "overrides": {
     "postcss": "^8.5.35"
   },
+  "knip": {
+    "ignoreDependencies": [
+      "eslint-config-next"
+    ]
+  },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.3.5",
@@ -34,6 +39,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
     "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.2",
     "eslint-config-prettier": "^10.2.0",
     "knip": "^6.57.0",
     "postcss": "^8.5.35",
