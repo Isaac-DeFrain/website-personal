@@ -1,0 +1,20 @@
+# Install: pip install pre-commit && pre-commit install
+# Run all hooks manually: pre-commit run --all-files
+
+default_install_hook_types: [pre-commit]
+
+repos:
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: v0.11.0.0
+    hooks:
+      - id: shellcheck
+        files: \.sh$
+
+  - repo: local
+    hooks:
+      - id: local-ci
+        name: local CI (build workflow)
+        entry: scripts/local-ci.sh
+        language: system
+        pass_filenames: false
+        always_run: true

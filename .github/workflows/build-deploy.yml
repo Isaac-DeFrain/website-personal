@@ -43,6 +43,10 @@ jobs:
             ${{ runner.os }}-next-${{ hashFiles('**/package-lock.json') }}-
       - name: Install dependencies
         run: npm ci
+      - name: Install shell tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck shfmt
+      - name: Lint shell scripts
+        run: npm run lint:sh
       - name: Check formatting
         run: npm run fmt:check
       - name: Run lint
